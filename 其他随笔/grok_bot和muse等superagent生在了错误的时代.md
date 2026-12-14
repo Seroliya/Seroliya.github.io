@@ -1,6 +1,7 @@
 ---
 date: 2026-11-28T19:23:42+08:00
-tags: [AI, vibe-coding]
+tags: [AI]
+description: 继vibe出来的代码很早之前成为黑箱之后，vibe的过程也正在变成黑箱。
 ---
 
 # grok bot和muse等superagent生在了错误的时代
