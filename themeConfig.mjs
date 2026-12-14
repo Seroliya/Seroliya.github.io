@@ -73,7 +73,7 @@ export const themeConfig = {
       name: "链接",
       list: [
         {
-          icon: "/icon.svg",
+          icon: "github",
           name: "GitHub",
           url: "https://github.com/Seroliya",
         },

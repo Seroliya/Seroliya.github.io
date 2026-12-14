@@ -18,7 +18,7 @@
           <i :class="`iconfont icon-${item.icon}`"></i>
         </template>
         <template v-else>
-          <img :src="item.icon?.svg" alt="" class="custom-icon" />
+          <span class="custom-icon" :style="{ '--icon': `url(${item.icon?.svg})` }" />
         </template>
       </a>
       <div class="logo" title="返回顶部" @click="smoothScrolling">
@@ -35,7 +35,7 @@
           <i :class="`iconfont icon-${item.icon}`"></i>
         </template>
         <template v-else>
-          <img :src="item.icon?.svg" alt="" class="custom-icon" />
+          <span class="custom-icon" :style="{ '--icon': `url(${item.icon?.svg})` }" />
         </template>
       </a>
     </div>
@@ -154,10 +154,13 @@ const socialLinkData = computed(() => {
           font-size: 20px;
           color: var(--main-card-background);
         }
+        // 自定义 svg 用作蒙版，颜色与 iconfont 图标一致，随主题切换
         .custom-icon {
           width: 18px;
           height: 18px;
-          filter: invert(1);
+          background-color: var(--main-card-background);
+          -webkit-mask: var(--icon) center / contain no-repeat;
+          mask: var(--icon) center / contain no-repeat;
         }
         &:hover {
           transform: scale(1.15);

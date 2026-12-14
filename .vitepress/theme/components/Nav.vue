@@ -17,7 +17,13 @@
                     class="more-link"
                     target="_blank"
                   >
-                    <img class="link-icon" :src="link.icon" :alt="link.name" />
+                    <img
+                      v-if="/^(\/|https?:)/.test(link.icon)"
+                      class="link-icon"
+                      :src="link.icon"
+                      :alt="link.name"
+                    />
+                    <i v-else :class="`link-icon iconfont icon-${link.icon}`" />
                     <span class="link-name">{{ link.name }}</span>
                   </a>
                 </div>
@@ -239,6 +245,14 @@ const { site, theme, frontmatter, page } = useData();
                   height: 24px;
                   border-radius: 50%;
                   margin-right: 8px;
+                }
+                // 跟随链接文字色，避免被 .nav-btn:hover .iconfont 染成卡片背景色
+                i.link-icon {
+                  color: inherit;
+                  display: flex;
+                  justify-content: center;
+                  align-items: center;
+                  font-size: 22px;
                 }
                 &:hover {
                   color: var(--main-card-background);
