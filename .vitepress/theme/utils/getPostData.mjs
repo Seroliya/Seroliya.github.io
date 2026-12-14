@@ -2,7 +2,6 @@ import { generateId } from "./commonTools.mjs";
 import { globby } from "globby";
 import matter from "gray-matter";
 import fs from "fs-extra";
-import articleOrder from "./articleOrder.mjs";
 
 /**
  * 获取 posts 目录下所有 Markdown 文件的路径
@@ -49,19 +48,6 @@ const compareDate = (obj1, obj2) => {
  * lastModified <= SORT_CUTOFF → 旧文章（按手动列表排序）
  */
 const SORT_CUTOFF = new Date("2026-06-14T00:00:00").getTime();
-
-/**
- * 构建手动日期映射表（文件路径 → 真实创建日期的时间戳）
- */
-const buildManualDateMap = () => {
-  const map = new Map();
-  for (const entry of articleOrder) {
-    if (entry.date) {
-      map.set(entry.path, new Date(entry.date).getTime());
-    }
-  }
-  return map;
-};
 
 const comparePostPriority = (a, b) => {
   // 第0级：置顶文章排最前
@@ -126,12 +112,8 @@ export const getAllPosts = async () => {
             }
             return null;
           })();
-          // 日期：手动列表日期 > frontmatter 日期 > 文件创建日期
-          const manualDateMap = buildManualDateMap();
-          const manualDate = manualDateMap.get(item);
-          const finalDate = manualDate != null
-            ? manualDate
-            : (fmDate ? new Date(fmDate).getTime() : birthtimeMs);
+          // 日期：frontmatter 的 date > 文件创建日期（CI 上创建日期是 checkout 时间，文章务必写 date）
+          const finalDate = fmDate ? new Date(fmDate).getTime() : birthtimeMs;
           // 计算文章的过期天数
           const expired = Math.floor(
             (new Date().getTime() - finalDate) / (1000 * 60 * 60 * 24),

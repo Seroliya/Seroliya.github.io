@@ -1,3 +1,7 @@
+---
+date: 2025-11-07
+---
+
 # Plurality_1107_research
 
 由Seroliya_7总结整理，251107一编。

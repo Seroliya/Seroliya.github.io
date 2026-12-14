@@ -1,3 +1,7 @@
+---
+date: 2025-06-17
+---
+
 # Think Carefully & Move Boldly：柒柒的高二总结
 
 ::: tip
