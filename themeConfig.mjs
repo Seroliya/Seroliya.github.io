@@ -25,7 +25,7 @@ export const themeConfig = {
   // 建站日期
   since: "2024",
   // 每页文章数据
-  postSize: 10,
+  postSize: 5,
   // inject
   inject: {
     header: [
